@@ -74,6 +74,19 @@ assertPojoMethodsForAll(DefaultPackageFilter.forClass(Order.class))
 
 `forPackage("com.example.order")` loads the classes in that package and below. The scan reads `*.class` only.
 
+## ArchUnit
+
+The core jar has no ArchUnit dependency. A project that already has an architecture test can add `pl.pojo:pojo-tester-archunit`.
+
+```java
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+import static pl.pojo.tester.archunit.PojoTesterRules.havePojoMethodsWellImplemented;
+
+classes().that().resideInAPackage("..domain..").should(havePojoMethodsWellImplemented());
+```
+
+Interfaces, annotations, enums and abstract classes are skipped. A class that fails pojo-tester fails the rule.
+
 ## Constructors and suppliers
 
 Pass the constructor arguments when the class rejects the values the library would generate. The constructor is chosen by the argument types. This does not apply to an abstract class.

@@ -1,5 +1,5 @@
 .idea
-/build
+build/
 /classes
 .gradle
 node_modules

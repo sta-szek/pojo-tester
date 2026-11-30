@@ -12,3 +12,5 @@ plugins {
 }
 
 rootProject.name = 'pojo-tester'
+
+include 'pojo-tester-archunit'
