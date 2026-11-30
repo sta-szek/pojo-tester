@@ -158,3 +158,13 @@ assertPojoMethodsFor(Order.class).using(changers).areWellImplemented();
 ## Logging
 
 The library logs through SLF4J. Set `pl.pojo.tester` to `DEBUG` to see which tester ran, which value replaced which field, and how the instances were built. The binding is the one the test already uses.
+
+## A type the library cannot build
+
+`withPrefab` gives two instances of a field type. The generator uses them as the two states. `create` still builds the class under test.
+
+```java
+assertPojoMethodsFor(Holder.class)
+        .withPrefab(Node.class, nodeA, nodeB)
+        .areWellImplemented();
+```

@@ -34,6 +34,7 @@ public class ObjectGenerator {
     private final MultiValuedMap<Class<?>, ConstructorParameters> constructorParameters;
     private final Permutator permutator;
     private final Map<Class<?>, Supplier<?>> instantiators;
+    private final Map<Class<?>, List<Object>> prefabs;
     private final boolean changeFinalFields;
 
     public ObjectGenerator(final AbstractFieldValueChanger abstractFieldValueChanger,
@@ -65,6 +66,21 @@ public class ObjectGenerator {
         this.constructorParameters = constructorParameters;
         this.permutator = permutator;
         this.instantiators = instantiators == null ? Collections.emptyMap() : instantiators;
+        this.prefabs = Collections.emptyMap();
+        this.changeFinalFields = changeFinalFields;
+    }
+
+    public ObjectGenerator(final AbstractFieldValueChanger abstractFieldValueChanger,
+                           final MultiValuedMap<Class<?>, ConstructorParameters> constructorParameters,
+                           final Permutator permutator,
+                           final Map<Class<?>, Supplier<?>> instantiators,
+                           final boolean changeFinalFields,
+                           final Map<Class<?>, List<Object>> prefabs) {
+        this.abstractFieldValueChanger = abstractFieldValueChanger;
+        this.constructorParameters = constructorParameters;
+        this.permutator = permutator;
+        this.instantiators = instantiators == null ? Collections.emptyMap() : instantiators;
+        this.prefabs = prefabs == null ? Collections.emptyMap() : prefabs;
         this.changeFinalFields = changeFinalFields;
     }
 
@@ -160,6 +176,15 @@ public class ObjectGenerator {
     }
 
     private void setNewValue(final Object baseObjectCopy, final Field permutationField) {
+        final List<Object> prefab = prefabs.get(permutationField.getType());
+        if (prefab != null && !prefab.isEmpty()) {
+            final Object current = FieldUtils.getValue(baseObjectCopy, permutationField);
+            final Object next = Objects.deepEquals(current, prefab.get(0)) && prefab.size() > 1
+                    ? prefab.get(1)
+                    : prefab.get(0);
+            FieldUtils.setValue(baseObjectCopy, permutationField, next);
+            return;
+        }
         Object newFieldTypeInstance = createNewInstance(permutationField.getType());
         final Object current = FieldUtils.getValue(baseObjectCopy, permutationField);
         if (indistinguishable(current, newFieldTypeInstance)) {
