@@ -54,4 +54,4 @@ dependencies {
 
 Records are not the target. A record already has these methods, and there is nothing useful to assert about a generated accessor.
 
-The [guide](/guide) is how to write the assertion. [What is checked](/reference) is the full list of rules and switches. The [Javadoc](https://www.pojo.pl/javadoc/index.html) is the rendered API of the current release. The development line is at [javadoc/snapshot](https://www.pojo.pl/javadoc/snapshot/index.html). That link leaves this application on purpose: the Javadoc is a separate set of pages, and the guide's router would otherwise treat `/javadoc/` as a missing guide page.
+The [guide](/guide) is how to write the assertion. [What is checked](/reference) is the full list of rules and switches. The [Javadoc](https://www.pojo.pl/pojo-tester/javadoc/index.html) is the rendered API of the current release. The development line is at [javadoc/snapshot](https://www.pojo.pl/pojo-tester/javadoc/snapshot/index.html). That link leaves this application on purpose: the Javadoc is a separate set of pages, and the guide's router would otherwise treat `/pojo-tester/javadoc/` as a missing guide page.

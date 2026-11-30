@@ -66,32 +66,32 @@ jobs:
           tag=$(git tag --list '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -1)
           if [ -z "$tag" ]; then
             echo "No release tag. Publishing the snapshot as the Javadoc."
-            mkdir -p docs/.vitepress/dist/javadoc
-            cp -a build/docs/javadoc/. docs/.vitepress/dist/javadoc/
+            mkdir -p docs/.vitepress/dist/pojo-tester/javadoc
+            cp -a build/docs/javadoc/. docs/.vitepress/dist/pojo-tester/javadoc/
             exit 0
           fi
           git worktree add /tmp/release "$tag"
           (cd /tmp/release && ./gradlew javadoc --no-daemon -Pversion="$tag")
-          mkdir -p docs/.vitepress/dist/javadoc/"$tag" docs/.vitepress/dist/javadoc/snapshot
+          mkdir -p docs/.vitepress/dist/pojo-tester/javadoc/"$tag" docs/.vitepress/dist/pojo-tester/javadoc/snapshot
           git fetch origin gh-pages || true
           if git rev-parse --verify origin/gh-pages >/dev/null 2>&1; then
-            rm -rf /tmp/javadoc
-            git archive origin/gh-pages javadoc | tar -x -C /tmp || true
-            if [ -d /tmp/javadoc ]; then
-              for dir in /tmp/javadoc/*/; do
+            rm -rf /tmp/pojo-tester
+            git archive origin/gh-pages pojo-tester/javadoc | tar -x -C /tmp || true
+            if [ -d /tmp/pojo-tester/javadoc ]; then
+              for dir in /tmp/pojo-tester/javadoc/*/; do
                 [ -d "$dir" ] || continue
                 name=$(basename "$dir")
                 case "$name" in
                   snapshot) ;;
-                  *) mkdir -p docs/.vitepress/dist/javadoc/"$name"
-                     cp -a "$dir". docs/.vitepress/dist/javadoc/"$name"/ ;;
+                  *) mkdir -p docs/.vitepress/dist/pojo-tester/javadoc/"$name"
+                     cp -a "$dir". docs/.vitepress/dist/pojo-tester/javadoc/"$name"/ ;;
                 esac
               done
             fi
           fi
-          cp -a /tmp/release/build/docs/javadoc/. docs/.vitepress/dist/javadoc/
-          cp -a /tmp/release/build/docs/javadoc/. docs/.vitepress/dist/javadoc/"$tag"/
-          cp -a build/docs/javadoc/. docs/.vitepress/dist/javadoc/snapshot/
+          cp -a /tmp/release/build/docs/javadoc/. docs/.vitepress/dist/pojo-tester/javadoc/
+          cp -a /tmp/release/build/docs/javadoc/. docs/.vitepress/dist/pojo-tester/javadoc/"$tag"/
+          cp -a build/docs/javadoc/. docs/.vitepress/dist/pojo-tester/javadoc/snapshot/
           echo "Published Javadoc for $tag."
 
       - name: Publish to gh-pages

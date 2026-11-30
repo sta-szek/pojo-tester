@@ -36,7 +36,7 @@ import static pl.pojo.tester.api.assertion.Assertions.assertPojoMethodsFor;
 assertPojoMethodsFor(Order.class).areWellImplemented();
 ```
 
-The user guide is [docs/](docs/index.md). The [Javadoc](https://www.pojo.pl/javadoc/) is the rendered API of the release. What changed is in the [changelog](CHANGELOG.md). [pojo.pl](https://www.pojo.pl/) is rebuilt from `master` by the Docs workflow.
+The user guide is [docs/](docs/index.md). The [Javadoc](https://www.pojo.pl/pojo-tester/javadoc/) is the rendered API of the release. What changed is in the [changelog](CHANGELOG.md). [pojo.pl](https://www.pojo.pl/) is rebuilt from `master` by the Docs workflow.
 
 ## Build
 

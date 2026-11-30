@@ -8,7 +8,7 @@ All notable changes to `pl.pojo:pojo-tester` are recorded here. The format follo
 
 ### Added
 
-- Rendered Javadoc of each release is published at `pojo.pl/javadoc/` and `pojo.pl/javadoc/<version>/`. The snapshot is at `pojo.pl/javadoc/snapshot/` (#374).
+- Rendered Javadoc of each release is published at `pojo.pl/pojo-tester/javadoc/` and `pojo.pl/pojo-tester/javadoc/<version>/`. The snapshot is at `pojo.pl/pojo-tester/javadoc/snapshot/` (#374).
 
 ## [0.8.0] — 2026-11-30
 
