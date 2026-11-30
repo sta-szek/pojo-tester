@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static pl.pojo.tester.archunit.PojoTesterRules.beWellImplemented;
+import static pl.pojo.tester.archunit.PojoTesterRules.havePojoMethodsWellImplemented;
 
 class PojoTesterRulesTest {
 
@@ -15,7 +15,7 @@ class PojoTesterRulesTest {
     void a_well_implemented_class_passes() {
         final JavaClasses classes = new ClassFileImporter().importClasses(GoodOrder.class);
 
-        final ArchRule rule = classes().that().resideInAPackage("..archunit..").should(beWellImplemented());
+        final ArchRule rule = classes().that().resideInAPackage("..archunit..").should(havePojoMethodsWellImplemented());
 
         rule.check(classes);
     }
@@ -23,7 +23,7 @@ class PojoTesterRulesTest {
     @Test
     void a_class_without_equals_fails() {
         final JavaClasses classes = new ClassFileImporter().importClasses(BareOrder.class);
-        final ArchRule rule = classes().that().resideInAPackage("..archunit..").should(beWellImplemented());
+        final ArchRule rule = classes().that().resideInAPackage("..archunit..").should(havePojoMethodsWellImplemented());
 
         assertThatThrownBy(() -> rule.check(classes)).isInstanceOf(AssertionError.class);
     }
@@ -32,7 +32,7 @@ class PojoTesterRulesTest {
     void an_interface_is_skipped() {
         final JavaClasses classes = new ClassFileImporter().importClasses(OrderMarker.class);
 
-        classes().should(beWellImplemented()).check(classes);
+        classes().should(havePojoMethodsWellImplemented()).check(classes);
     }
 
     public static class GoodOrder {

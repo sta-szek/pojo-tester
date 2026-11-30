@@ -8,7 +8,7 @@ All notable changes to `pl.pojo:pojo-tester` are recorded here. The format follo
 
 ### Added
 
-- `pl.pojo:pojo-tester-archunit` is a separate artifact. `classes().that().resideInAPackage("..domain..").should(beWellImplemented())` runs pojo-tester from an ArchUnit rule. The core jar does not depend on ArchUnit (#368).
+- `pl.pojo:pojo-tester-archunit` is a separate artifact. `classes().that().resideInAPackage("..domain..").should(havePojoMethodsWellImplemented())` runs pojo-tester from an ArchUnit rule. The core jar does not depend on ArchUnit (#368).
 
 ### Added
 

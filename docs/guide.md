@@ -80,9 +80,9 @@ The core jar has no ArchUnit dependency. A project that already has an architect
 
 ```java
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
-import static pl.pojo.tester.archunit.PojoTesterRules.beWellImplemented;
+import static pl.pojo.tester.archunit.PojoTesterRules.havePojoMethodsWellImplemented;
 
-classes().that().resideInAPackage("..domain..").should(beWellImplemented());
+classes().that().resideInAPackage("..domain..").should(havePojoMethodsWellImplemented());
 ```
 
 Interfaces, annotations, enums and abstract classes are skipped. A class that fails pojo-tester fails the rule.
