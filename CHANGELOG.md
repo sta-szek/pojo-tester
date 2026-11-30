@@ -6,6 +6,10 @@ All notable changes to `pl.pojo:pojo-tester` are recorded here. The format follo
 
 `0.8.1-SNAPSHOT`. Not a release. Published to the Central Portal snapshot repository after a green build on `master`.
 
+### Added
+
+- Rendered Javadoc of each release is published at `pojo.pl/pojo-tester/javadoc/` and `pojo.pl/pojo-tester/javadoc/<version>/`. The snapshot is at `pojo.pl/pojo-tester/javadoc/snapshot/` (#374).
+
 ## [0.8.0] — 2026-11-30
 
 ### Added

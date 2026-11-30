@@ -6,14 +6,14 @@ export default defineConfig({
   lang: 'en-US',
   cleanUrls: true,
   lastUpdated: true,
-  ignoreDeadLinks: [/^\/javadoc/],
+  ignoreDeadLinks: [/^\/pojo-tester\/javadoc/],
   themeConfig: {
     siteTitle: 'pojo-tester',
     nav: [
       { text: 'Guide', link: '/guide' },
       { text: 'Comparison', link: '/comparison' },
       { text: 'Changelog', link: '/changelog' },
-      { text: 'Javadoc', link: 'https://www.pojo.pl/javadoc/index.html' }
+      { text: 'Javadoc', link: 'https://www.pojo.pl/pojo-tester/javadoc/index.html' }
     ],
     sidebar: [
       {
