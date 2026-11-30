@@ -1,0 +1,71 @@
+plugins {
+    id 'java-library'
+    id 'com.vanniktech.maven.publish'
+    id 'com.github.spotbugs'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    api project(':')
+    api 'com.tngtech.archunit:archunit:1.4.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.14.4'
+    testImplementation 'org.assertj:assertj-core:3.27.7'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+spotbugs {
+    ignoreFailures = false
+    effort = 'max'
+    reportLevel = 'medium'
+}
+
+tasks.withType(com.github.spotbugs.snom.SpotBugsTask).configureEach {
+    onlyIf { gradle.startParameter.taskNames.any { it.contains('spotbugs') } }
+}
+
+mavenPublishing {
+    publishToMavenCentral()
+    if (findProperty('signingInMemoryKey')) {
+        signAllPublications()
+    }
+    pom {
+        name = 'pojo-tester-archunit'
+        description = 'ArchUnit rule for pojo-tester. The core jar does not depend on ArchUnit.'
+        url = 'https://github.com/sta-szek/pojo-tester'
+        licenses {
+            license {
+                name = 'GNU Lesser General Public License version 3'
+                url = 'https://opensource.org/licenses/lgpl-3.0.html'
+                distribution = 'repo'
+            }
+        }
+        developers {
+            developer {
+                id = 'sta-szek'
+                name = 'Piotr Joński'
+                email = 'p.jonski@pojo.pl'
+            }
+        }
+        scm {
+            url = 'https://github.com/sta-szek/pojo-tester'
+            connection = 'scm:git:https://github.com/sta-szek/pojo-tester.git'
+            developerConnection = 'scm:git:ssh://git@github.com/sta-szek/pojo-tester.git'
+        }
+    }
+}

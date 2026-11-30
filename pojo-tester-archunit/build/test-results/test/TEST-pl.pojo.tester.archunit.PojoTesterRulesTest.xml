@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pl.pojo.tester.archunit.PojoTesterRulesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-30T21:17:30.963Z" hostname="hds-acgyq5tks5qj" time="1.417">
+  <properties/>
+  <testcase name="an_interface_is_skipped()" classname="pl.pojo.tester.archunit.PojoTesterRulesTest" time="0.943"/>
+  <testcase name="a_well_implemented_class_passes()" classname="pl.pojo.tester.archunit.PojoTesterRulesTest" time="0.303"/>
+  <testcase name="a_class_without_equals_fails()" classname="pl.pojo.tester.archunit.PojoTesterRulesTest" time="0.154"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+]]></system-err>
+</testsuite>

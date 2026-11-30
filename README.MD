@@ -38,6 +38,8 @@ assertPojoMethodsFor(Order.class).areWellImplemented();
 
 The user guide is [docs/](docs/index.md). The [Javadoc](https://www.pojo.pl/pojo-tester/javadoc/) is the rendered API of the release. What changed is in the [changelog](CHANGELOG.md). [pojo.pl](https://www.pojo.pl/) is rebuilt from `master` by the Docs workflow.
 
+An ArchUnit rule is a separate artifact, `pl.pojo:pojo-tester-archunit`. The core jar does not depend on ArchUnit.
+
 ## Build
 
 `./gradlew build` compiles with `--release 8`, runs the unit tests and the integration tests, and builds the library, sources and Javadoc jars. Gradle needs JDK 17 or newer. The produced bytecode still runs on Java 8.

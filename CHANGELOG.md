@@ -8,6 +8,10 @@ All notable changes to `pl.pojo:pojo-tester` are recorded here. The format follo
 
 ### Added
 
+- `pl.pojo:pojo-tester-archunit` is a separate artifact. `classes().that().resideInAPackage("..domain..").should(beWellImplemented())` runs pojo-tester from an ArchUnit rule. The core jar does not depend on ArchUnit (#368).
+
+### Added
+
 - Rendered Javadoc of each release is published at `pojo.pl/pojo-tester/javadoc/` and `pojo.pl/pojo-tester/javadoc/<version>/`. The snapshot is at `pojo.pl/pojo-tester/javadoc/snapshot/` (#374).
 
 ## [0.8.0] — 2026-11-30

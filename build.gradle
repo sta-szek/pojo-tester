@@ -115,7 +115,7 @@ spotless {
     ratchetFrom 'origin/master'
     enforceCheck = false
     java {
-        target 'src/**/*.java'
+        target 'src/**/*.java', 'pojo-tester-archunit/src/**/*.java'
         removeUnusedImports()
         trimTrailingWhitespace()
         endWithNewline()
