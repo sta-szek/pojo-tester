@@ -41,6 +41,7 @@ public abstract class AbstractAssertion {
     static {
         DEFAULT_TESTERS = new HashSet<>();
         Arrays.stream(Method.values())
+              .filter(method -> method != Method.SERIALIZABLE)
               .map(Method::getTester)
               .forEach(DEFAULT_TESTERS::add);
     }
