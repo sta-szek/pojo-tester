@@ -158,3 +158,16 @@ assertPojoMethodsFor(Order.class).using(changers).areWellImplemented();
 ## Logging
 
 The library logs through SLF4J. Set `pl.pojo.tester` to `DEBUG` to see which tester ran, which value replaced which field, and how the instances were built. The binding is the one the test already uses.
+
+## Floating point
+
+Off by default. `==` is what the language does. Numeric comparison is what most value objects want.
+
+```java
+assertPojoMethodsFor(Price.class)
+        .testing(Method.EQUALS)
+        .usingNumericFloatComparison()
+        .areWellImplemented();
+```
+
+With it on, `NaN` equals `NaN` and `0.0` does not equal `-0.0`.

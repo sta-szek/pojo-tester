@@ -54,6 +54,7 @@ public abstract class AbstractAssertion {
     private String fieldPrefix = "";
     private boolean fluentAccessors;
     private boolean allowSameHashCodeForUnequalObjects;
+    private boolean numericFloatComparison;
 
     /**
      * Specifies what field values changer will be used for testing.
@@ -144,6 +145,18 @@ public abstract class AbstractAssertion {
     }
 
     /**
+     * Checks {@code float} and {@code double} the way {@code Float.compare} and {@code Double.compare} do.
+     * {@code NaN} equals {@code NaN}. {@code 0.0} does not equal {@code -0.0}. Opt-in, because {@code ==} is what
+     * the language does and turning this on changes a passing test for every float field.
+     *
+     * @return itself
+     */
+    public AbstractAssertion usingNumericFloatComparison() {
+        this.numericFloatComparison = true;
+        return this;
+    }
+
+    /**
      * Specifies what tests will be performed.
      *
      * @param methods methods to test
@@ -193,6 +206,7 @@ public abstract class AbstractAssertion {
         testers.forEach(tester -> tester.setFieldPrefix(fieldPrefix));
         testers.forEach(tester -> tester.setFluentAccessors(fluentAccessors));
         testers.forEach(tester -> tester.setAllowSameHashCodeForUnequalObjects(allowSameHashCodeForUnequalObjects));
+        testers.forEach(tester -> tester.setNumericFloatComparison(numericFloatComparison));
         testers.forEach(tester -> tester.setUserDefinedInstantiators(instantiators));
 
         runAssertions();
