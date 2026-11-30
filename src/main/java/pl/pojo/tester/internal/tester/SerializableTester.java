@@ -32,5 +32,7 @@ public class SerializableTester extends AbstractTester {
                                               .readBack();
         testAssertions.assertThatEqualsMethodFor(instance)
                       .isEqualTo(restored);
+        testAssertions.assertThatHashCodeMethodFor(instance)
+                      .returnsSameValueFor(restored);
     }
 }

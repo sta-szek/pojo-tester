@@ -29,7 +29,7 @@ assertPojoMethodsFor(Order.class)
         .areWellImplemented();
 ```
 
-The constants are `EQUALS`, `HASH_CODE`, `TO_STRING`, `GETTER`, `SETTER` and `CONSTRUCTOR`. `SERIALIZABLE` is opt-in: it writes the instance, reads it back and requires `equals`. A class that does not implement `Serializable` is skipped.
+The constants are `EQUALS`, `HASH_CODE`, `TO_STRING`, `GETTER`, `SETTER` and `CONSTRUCTOR`. `SERIALIZABLE` is opt-in: it writes the instance, reads it back and requires `equals` and `hashCode`. A class that does not implement `Serializable` is skipped.
 
 ```java
 import static pl.pojo.tester.api.assertion.Method.SERIALIZABLE;

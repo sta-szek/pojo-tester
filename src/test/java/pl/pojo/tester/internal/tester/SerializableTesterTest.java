@@ -69,6 +69,14 @@ class SerializableTesterTest {
     }
 
     @Test
+    void Should_Fail_When_The_Restored_Hash_Code_Differs() {
+        final Throwable result = catchThrowable(() -> new SerializableTester().test(IdentityHashCode.class));
+
+        assertThat(result).isInstanceOf(AbstractAssertionError.class)
+                          .hasMessageContaining("hashCode");
+    }
+
+    @Test
     void Should_Run_When_Asked() {
         final Throwable result = catchThrowable(() -> Assertions.assertPojoMethodsFor(IdentityEquals.class)
                                                                 .testing(Method.SERIALIZABLE)
@@ -76,6 +84,16 @@ class SerializableTesterTest {
 
         assertThat(result).isInstanceOf(AbstractAssertionError.class)
                           .hasMessageContaining("should be equal to");
+    }
+
+    @Test
+    void Should_Fail_Hash_Code_When_Asked() {
+        final Throwable result = catchThrowable(() -> Assertions.assertPojoMethodsFor(IdentityHashCode.class)
+                                                                .testing(Method.SERIALIZABLE)
+                                                                .areWellImplemented());
+
+        assertThat(result).isInstanceOf(AbstractAssertionError.class)
+                          .hasMessageContaining("hashCode");
     }
 
     public static final class GoodSerializable implements Serializable {
@@ -163,6 +181,36 @@ class SerializableTesterTest {
         @Override
         public int hashCode() {
             return 1;
+        }
+    }
+
+    public static final class IdentityHashCode implements Serializable {
+        private static final long serialVersionUID = 1L;
+        private final String name;
+
+        public IdentityHashCode() {
+            this("Ada");
+        }
+
+        public IdentityHashCode(final String name) {
+            this.name = name;
+        }
+
+        @Override
+        public boolean equals(final Object other) {
+            if (this == other) {
+                return true;
+            }
+            if (other == null || getClass() != other.getClass()) {
+                return false;
+            }
+            final String otherName = ((IdentityHashCode) other).name;
+            return name == null ? otherName == null : name.equals(otherName);
+        }
+
+        @Override
+        public int hashCode() {
+            return System.identityHashCode(this);
         }
     }
 

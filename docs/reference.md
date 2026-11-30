@@ -56,7 +56,7 @@ Each non-synthetic constructor is called, except a non-public constructor whose 
 
 ## `SERIALIZABLE`
 
-Off by default. Ask for it with `testing(SERIALIZABLE)`. The instance is written and read back, and `equals` must hold. A class that does not implement `java.io.Serializable` is skipped. A field that cannot be written fails the test. A `transient` field is not restored, so an `equals` that reads it fails.
+Off by default. Ask for it with `testing(SERIALIZABLE)`. The instance is written and read back. `equals` must hold, and `hashCode` must be the same. A class that does not implement `java.io.Serializable` is skipped. A field that cannot be written fails the test. A `transient` field is not restored, so an `equals` that reads it fails.
 
 `create(Class, Supplier)` replaces construction for that class only. The supplier must return a new instance on every call. Use it for a builder, or for a type that has no constructor the library can call. Lombok `@Data` with `@Builder` still has a constructor. `@SuperBuilder` together with a public no-arg constructor is tested through that constructor. The protected builder constructor is skipped.
 

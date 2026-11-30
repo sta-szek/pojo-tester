@@ -8,7 +8,7 @@ All notable changes to `pl.pojo:pojo-tester` are recorded here. The format follo
 
 ### Added
 
-- `testing(SERIALIZABLE)` writes an instance and reads it back, then requires `equals`. Off by default. A class that is not `Serializable` is skipped (#361).
+- `testing(SERIALIZABLE)` writes an instance and reads it back, then requires `equals` and the same `hashCode`. Off by default. A class that is not `Serializable` is skipped (#361).
 - The README snippet has a runnable example in `src/test` (#375).
 
 ## [0.8.0] — 2026-11-30
