@@ -1,2 +1,0 @@
-/tmp/pojo-tester/pojo-tester-archunit/build/classes/java/main/pl/pojo/tester/archunit/PojoTesterRules$1.class
-/tmp/pojo-tester/pojo-tester-archunit/build/classes/java/main/pl/pojo/tester/archunit/PojoTesterRules.class
