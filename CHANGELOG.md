@@ -4,7 +4,9 @@ All notable changes to `pl.pojo:pojo-tester` are recorded here. The format follo
 
 ## [Unreleased]
 
-`0.8.0-SNAPSHOT`. Not a release. Published to the Central Portal snapshot repository after a green build on `master`.
+`0.8.1-SNAPSHOT`. Not a release. Published to the Central Portal snapshot repository after a green build on `master`.
+
+## [0.8.0] — 2026-11-30
 
 ### Added
 
@@ -171,7 +173,8 @@ First open-source release.
 - Tests for `equals`, `hashCode`, `toString`, getters and setters.
 - A class can be tested by name.
 
-[Unreleased]: https://github.com/sta-szek/pojo-tester/compare/0.7.6...master
+[Unreleased]: https://github.com/sta-szek/pojo-tester/compare/0.8.0...master
+[0.8.0]: https://github.com/sta-szek/pojo-tester/releases/tag/0.8.0
 [0.7.6]: https://github.com/sta-szek/pojo-tester/releases/tag/0.7.6
 [0.7.5]: https://github.com/sta-szek/pojo-tester/releases/tag/0.7.5
 [0.7.4]: https://github.com/sta-szek/pojo-tester/releases/tag/0.7.4

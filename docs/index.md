@@ -10,7 +10,7 @@ assertPojoMethodsFor(Order.class).areWellImplemented();
 
 The library does not generate those methods and it does not require an annotation on the class under test. A failure means the implementation disagrees with the fields that were included.
 
-This site describes `0.8.0-SNAPSHOT`, the line on `master`. The last release is `0.7.6`. What changed since then is in the [changelog](/changelog).
+This site describes `0.8.0`, the current release. The development line on `master` is `0.8.1-SNAPSHOT`. What changed is in the [changelog](/changelog).
 
 ## Requirements
 
@@ -18,40 +18,23 @@ The bytecode is Java 8. That bytecode is tested on Java 8, 11, 17, 21 and 25. Gr
 
 ## Installation
 
-`0.8.0-SNAPSHOT` is on the Central Portal snapshot repository. `0.7.6` is on Maven Central and needs no extra repository.
+`0.8.0` is on Maven Central. The development line is `0.8.1-SNAPSHOT`, on the Central Portal snapshot repository.
 
 ### Gradle
 
 ```groovy
-repositories {
-    mavenCentral()
-    maven {
-        url = 'https://central.sonatype.com/repository/maven-snapshots/'
-        content { includeModule('pl.pojo', 'pojo-tester') }
-    }
-}
-
 dependencies {
-    testImplementation 'pl.pojo:pojo-tester:0.8.0-SNAPSHOT'
+    testImplementation 'pl.pojo:pojo-tester:0.8.0'
 }
 ```
 
 ### Maven
 
 ```xml
-<repositories>
-    <repository>
-        <id>central-snapshots</id>
-        <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-        <releases><enabled>false</enabled></releases>
-        <snapshots><enabled>true</enabled></snapshots>
-    </repository>
-</repositories>
-
 <dependency>
     <groupId>pl.pojo</groupId>
     <artifactId>pojo-tester</artifactId>
-    <version>0.8.0-SNAPSHOT</version>
+    <version>0.8.0</version>
     <scope>test</scope>
 </dependency>
 ```

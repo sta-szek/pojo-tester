@@ -1,6 +1,6 @@
 # What is checked
 
-This is the behaviour of `0.8.0-SNAPSHOT`. A failure is an `AbstractAssertionError`. The message names the class, the field and the two values that were compared. The test fails at `areWellImplemented()`. It does not return a boolean.
+This is the behaviour of `0.8.0`. A failure is an `AbstractAssertionError`. The message names the class, the field and the two values that were compared. The test fails at `areWellImplemented()`. It does not return a boolean.
 
 Nothing here generates `equals`, `hashCode`, `toString` or accessors, and nothing asks for an annotation on the class under test.
 
