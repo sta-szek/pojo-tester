@@ -8,6 +8,10 @@ All notable changes to `pl.pojo:pojo-tester` are recorded here. The format follo
 
 ### Added
 
+- The README shows the released version from Maven Central (#373).
+
+### Added
+
 - Rendered Javadoc of each release is published at `pojo.pl/pojo-tester/javadoc/` and `pojo.pl/pojo-tester/javadoc/<version>/`. The snapshot is at `pojo.pl/pojo-tester/javadoc/snapshot/` (#374).
 
 ## [0.8.0] — 2026-11-30

@@ -1,5 +1,6 @@
 # pojo-tester
 
+[![Maven Central](https://img.shields.io/maven-central/v/pl.pojo/pojo-tester?label=Maven%20Central)](https://central.sonatype.com/artifact/pl.pojo/pojo-tester)
 [![Downloads](https://api.scarf.sh/v2/packages/Pojo/7179a6d7-df35-433f-ae8b-5f2260973c50/downloads-badge)](https://scarf.sh)
 [![Commercial users](https://api.scarf.sh/v2/packages/Pojo/7179a6d7-df35-433f-ae8b-5f2260973c50/commercial-users-badge)](https://scarf.sh)
 
