@@ -9,21 +9,19 @@ import java.io.ObjectOutputStream;
 public class SerializableAssertions {
 
     private final Object objectUnderAssert;
-    private final Class<?> classUnderTest;
 
     public SerializableAssertions(final Object objectUnderAssert) {
-        if (objectUnderAssert == null) {
-            throw new IllegalArgumentException("objectUnderAssert must not be null");
-        }
         this.objectUnderAssert = objectUnderAssert;
-        this.classUnderTest = objectUnderAssert.getClass();
     }
 
     public Object readBack() {
+        if (objectUnderAssert == null) {
+            throw new IllegalArgumentException("objectUnderAssert must not be null");
+        }
         try {
             return deserialize(serialize(objectUnderAssert));
         } catch (final IOException | ClassNotFoundException cause) {
-            throw new SerializableAssertionError(classUnderTest, cause);
+            throw new SerializableAssertionError(objectUnderAssert.getClass(), cause);
         }
     }
 

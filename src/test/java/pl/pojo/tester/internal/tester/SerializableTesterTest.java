@@ -47,7 +47,7 @@ class SerializableTesterTest {
 
     @Test
     void Should_Reject_A_Null_Instance() {
-        final Throwable result = catchThrowable(() -> new pl.pojo.tester.internal.assertion.serializable.SerializableAssertions(null));
+        final Throwable result = catchThrowable(() -> new pl.pojo.tester.internal.assertion.serializable.SerializableAssertions(null).readBack());
 
         assertThat(result).isInstanceOf(IllegalArgumentException.class);
     }
