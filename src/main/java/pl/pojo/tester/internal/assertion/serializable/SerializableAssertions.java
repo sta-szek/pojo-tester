@@ -12,6 +12,9 @@ public class SerializableAssertions {
     private final Class<?> classUnderTest;
 
     public SerializableAssertions(final Object objectUnderAssert) {
+        if (objectUnderAssert == null) {
+            throw new IllegalArgumentException("objectUnderAssert must not be null");
+        }
         this.objectUnderAssert = objectUnderAssert;
         this.classUnderTest = objectUnderAssert.getClass();
     }

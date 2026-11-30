@@ -42,6 +42,22 @@ class SerializableTesterTest {
         final Throwable result = catchThrowable(() -> new SerializableTester().test(HoldsAHandle.class));
 
         assertThat(result).isInstanceOf(SerializableAssertionError.class);
+        assertThat(result.getMessage()).contains("Could not write the instance");
+    }
+
+    @Test
+    void Should_Reject_A_Null_Instance() {
+        final Throwable result = catchThrowable(() -> new pl.pojo.tester.internal.assertion.serializable.SerializableAssertions(null));
+
+        assertThat(result).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void Should_Accept_A_Field_Value_Changer() {
+        final Throwable result = catchThrowable(() -> new SerializableTester(pl.pojo.tester.internal.field.DefaultFieldValueChanger.INSTANCE)
+                .test(GoodSerializable.class));
+
+        assertThat(result).isNull();
     }
 
     @Test
@@ -136,6 +152,7 @@ class SerializableTesterTest {
         private static final long serialVersionUID = 1L;
 
         public IdentityEquals() {
+            // Public so the library can construct it. Identity equality is the point of this fixture.
         }
 
         @Override
