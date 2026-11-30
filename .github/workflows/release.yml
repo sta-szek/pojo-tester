@@ -4,6 +4,14 @@ name: Release
 # publishes the snapshot, then waits on release-ga and publishes the release.
 # master stays on a snapshot. The release version comes from -Pversion.
 # A tag push does not start this. The tag is created here, after Central accepts it.
+#
+# Secrets live on the environments. A repository secret of the same name is only a fallback.
+# CENTRAL_TOKEN (both): Portal user token, username:password or the base64 of that pair.
+# CENTRAL_USERNAME (both, optional): only when CENTRAL_TOKEN is the password alone.
+# SIGNING_KEY (release-ga): armored private key, or that block in base64.
+# SIGNING_PASSWORD (release-ga): passphrase of that key.
+# Snapshots are not signed. The public key is on keyserver.ubuntu.com,
+# fingerprint F564 25E1 7BEF D49B BEED DE09 E02F 42E4 2256 578C.
 
 on:
   workflow_run:

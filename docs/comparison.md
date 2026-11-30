@@ -7,7 +7,7 @@ Two groups get mixed together. The first tests the methods a class already has. 
 | | pojo-tester | EqualsVerifier | OpenPojo | MeanBean | JavaBean Tester | bean-matchers |
 | --- | --- | --- | --- | --- | --- | --- |
 | Coordinates | `pl.pojo:pojo-tester` | `nl.jqno.equalsverifier:equalsverifier` | `com.openpojo:openpojo` | `com.github.meanbeanlib:meanbean` | `com.github.hazendaz:javabean-tester` | `com.google.code.bean-matchers:bean-matchers` |
-| Version | `0.8.0-SNAPSHOT`, last release `0.7.6` (2017) | `4.5.2` (August 2026) | `0.9.1` | `3.0.0-M9` (2020) | `2.12.2` | `0.14` |
+| Version | `0.8.0` (November 2026) | `4.5.2` (August 2026) | `0.9.1` | `3.0.0-M9` (2020) | `2.12.2` | `0.14` |
 | License | LGPL-3.0 | Apache-2.0 | Apache-2.0 | Apache-2.0 | Apache-2.0 | BSD-3-Clause |
 | Java | bytecode 8 | 8, with newer lines | 8 and newer | 8 | 17 | 8 |
 | `equals` | yes | yes, the contract | only through its own `BusinessIdentity` | yes | yes | yes |
