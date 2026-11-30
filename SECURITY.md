@@ -1,21 +1,18 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+| Version | Supported |
+| --- | --- |
+| 0.8.x | yes |
+| 0.7.6 and older | no |
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+`0.8.0` is the release. Older releases are not updated.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-Use this section to tell people how to report a vulnerability.
+Do not open a public issue for a security report.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Use [private vulnerability reporting](https://github.com/sta-szek/pojo-tester/security/advisories/new) on this repository. If that is not available, email `p.jonski@pojo.pl`.
+
+You will get an acknowledgement within a few days. A report that is accepted is fixed on `master` and released. A report that is declined gets a short reason.
