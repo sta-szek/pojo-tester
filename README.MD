@@ -36,6 +36,8 @@ import static pl.pojo.tester.api.assertion.Assertions.assertPojoMethodsFor;
 assertPojoMethodsFor(Order.class).areWellImplemented();
 ```
 
+A class and a test that run are in [`OrderTest`](src/test/java/pl/pojo/tester/example/OrderTest.java).
+
 The user guide is [docs/](docs/index.md). What changed is in the [changelog](CHANGELOG.md). [pojo.pl](https://www.pojo.pl/) is rebuilt from `master` by the Docs workflow.
 
 ## Build

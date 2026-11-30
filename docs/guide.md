@@ -17,7 +17,7 @@ A class that is not visible to the test can be named by its binary name. The nam
 assertPojoMethodsFor("com.example.internal.Order").areWellImplemented();
 ```
 
-`testing` limits the run. Without it, every tester runs.
+`testing` limits the run. Without it, every tester runs except `SERIALIZABLE`.
 
 ```java
 import static pl.pojo.tester.api.assertion.Method.EQUALS;
@@ -29,7 +29,15 @@ assertPojoMethodsFor(Order.class)
         .areWellImplemented();
 ```
 
-The constants are `EQUALS`, `HASH_CODE`, `TO_STRING`, `GETTER`, `SETTER` and `CONSTRUCTOR`.
+The constants are `EQUALS`, `HASH_CODE`, `TO_STRING`, `GETTER`, `SETTER` and `CONSTRUCTOR`. `SERIALIZABLE` is opt-in: it writes the instance, reads it back and requires `equals` and `hashCode`. A class that does not implement `Serializable` is skipped.
+
+```java
+import static pl.pojo.tester.api.assertion.Method.SERIALIZABLE;
+
+assertPojoMethodsFor(Order.class)
+        .testing(SERIALIZABLE)
+        .areWellImplemented();
+```
 
 ## Fields
 

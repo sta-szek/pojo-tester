@@ -6,6 +6,7 @@ import pl.pojo.tester.internal.tester.ConstructorTester;
 import pl.pojo.tester.internal.tester.EqualsTester;
 import pl.pojo.tester.internal.tester.GetterTester;
 import pl.pojo.tester.internal.tester.HashCodeTester;
+import pl.pojo.tester.internal.tester.SerializableTester;
 import pl.pojo.tester.internal.tester.SetterTester;
 import pl.pojo.tester.internal.tester.ToStringTester;
 
@@ -25,7 +26,12 @@ public enum Method {
     SETTER(SetterTester.class),
     GETTER(GetterTester.class),
     TO_STRING(ToStringTester.class),
-    CONSTRUCTOR(ConstructorTester.class);
+    CONSTRUCTOR(ConstructorTester.class),
+    /**
+     * Opt-in. Not part of the default run. A class that does not implement
+     * {@link java.io.Serializable} is skipped.
+     */
+    SERIALIZABLE(SerializableTester.class);
 
     private final Class<? extends AbstractTester> testerClass;
 

@@ -5,6 +5,7 @@ import pl.pojo.tester.internal.assertion.constructor.ConstructorAssertions;
 import pl.pojo.tester.internal.assertion.equals.EqualAssertions;
 import pl.pojo.tester.internal.assertion.getter.GetterAssertions;
 import pl.pojo.tester.internal.assertion.hashcode.HashCodeAssertions;
+import pl.pojo.tester.internal.assertion.serializable.SerializableAssertions;
 import pl.pojo.tester.internal.assertion.setter.SetterAssertions;
 import pl.pojo.tester.internal.assertion.tostring.ToStringAssertions;
 
@@ -34,5 +35,9 @@ public class TestAssertions {
 
     public ConstructorAssertions assertThatConstructor(final Constructor<?> constructorUnderAssert) {
         return new ConstructorAssertions(constructorUnderAssert);
+    }
+
+    public SerializableAssertions assertThatSerializable(final Object objectUnderAssert) {
+        return new SerializableAssertions(objectUnderAssert);
     }
 }
