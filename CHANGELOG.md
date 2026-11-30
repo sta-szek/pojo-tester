@@ -9,6 +9,7 @@ All notable changes to `pl.pojo:pojo-tester` are recorded here. The format follo
 ### Added
 
 - The README shows the released version from Maven Central (#373).
+- `usingNumericFloatComparison` checks `float` and `double` the way `Float.compare` and `Double.compare` do: `NaN` equals `NaN`, `0.0` does not equal `-0.0`. Opt-in (#352).
 
 ### Added
 

@@ -34,6 +34,9 @@ public class EqualsTester extends AbstractTester {
         shouldNotEqualWithGivenFields(baseClassAndFieldPredicatePair, classAndFieldPredicatePairs);
         shouldEqualWithInvertedGivenFields(baseClassAndFieldPredicatePair, classAndFieldPredicatePairs);
         shouldTreatNullAsAValue(baseClassAndFieldPredicatePair);
+        if (isNumericFloatComparison()) {
+            shouldCompareFloatsNumerically(baseClassAndFieldPredicatePair);
+        }
     }
 
     private void shouldEqualSameInstance(final Object object) {
@@ -101,6 +104,45 @@ public class EqualsTester extends AbstractTester {
                 shouldTreatNullFieldAsAValue(populated, field);
             }
         }
+    }
+
+    private void shouldCompareFloatsNumerically(final ClassAndFieldPredicatePair base) {
+        final List<Field> fields = FieldUtils.getFields(base.getClazz(), base.getFieldsPredicate());
+        for (final Field field : fields) {
+            if (field.getType() == float.class || field.getType() == Float.class) {
+                checkFloat(base.getClazz(), field);
+            } else if (field.getType() == double.class || field.getType() == Double.class) {
+                checkDouble(base.getClazz(), field);
+            }
+        }
+    }
+
+    private void checkFloat(final Class<?> clazz, final Field field) {
+        final Object nanA = objectGenerator.createNewInstance(clazz);
+        final Object nanB = objectGenerator.generateSameInstance(nanA);
+        FieldUtils.setValue(nanA, field, Float.NaN);
+        FieldUtils.setValue(nanB, field, Float.NaN);
+        testAssertions.assertThatEqualsMethodFor(nanA).isEqualTo(nanB);
+
+        final Object zero = objectGenerator.createNewInstance(clazz);
+        final Object negative = objectGenerator.generateSameInstance(zero);
+        FieldUtils.setValue(zero, field, 0.0f);
+        FieldUtils.setValue(negative, field, -0.0f);
+        testAssertions.assertThatEqualsMethodFor(zero).isNotEqualTo(negative);
+    }
+
+    private void checkDouble(final Class<?> clazz, final Field field) {
+        final Object nanA = objectGenerator.createNewInstance(clazz);
+        final Object nanB = objectGenerator.generateSameInstance(nanA);
+        FieldUtils.setValue(nanA, field, Double.NaN);
+        FieldUtils.setValue(nanB, field, Double.NaN);
+        testAssertions.assertThatEqualsMethodFor(nanA).isEqualTo(nanB);
+
+        final Object zero = objectGenerator.createNewInstance(clazz);
+        final Object negative = objectGenerator.generateSameInstance(zero);
+        FieldUtils.setValue(zero, field, 0.0d);
+        FieldUtils.setValue(negative, field, -0.0d);
+        testAssertions.assertThatEqualsMethodFor(zero).isNotEqualTo(negative);
     }
 
     private void shouldTreatNullFieldAsAValue(final Object populated, final Field field) {

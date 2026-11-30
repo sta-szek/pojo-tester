@@ -35,6 +35,7 @@ public abstract class AbstractTester {
     private String fieldPrefix = "";
     private boolean fluentAccessors;
     private boolean allowSameHashCodeForUnequalObjects;
+    private boolean numericFloatComparison;
 
     protected AbstractTester() {
         this(DefaultFieldValueChanger.INSTANCE);
@@ -114,6 +115,14 @@ public abstract class AbstractTester {
 
     public boolean allowsSameHashCodeForUnequalObjects() {
         return allowSameHashCodeForUnequalObjects;
+    }
+
+    public void setNumericFloatComparison(final boolean numericFloatComparison) {
+        this.numericFloatComparison = numericFloatComparison;
+    }
+
+    public boolean isNumericFloatComparison() {
+        return numericFloatComparison;
     }
 
     public void setPermutator(final Permutator permutator) {
