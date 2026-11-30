@@ -9,6 +9,7 @@ All notable changes to `pl.pojo:pojo-tester` are recorded here. The format follo
 ### Added
 
 - The README shows the released version from Maven Central (#373).
+- `treatingAsSecret` makes a field value fail the `toString` check when it appears anywhere. Opt-in. A value shorter than two characters is not checked (#365).
 
 ### Added
 
