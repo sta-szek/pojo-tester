@@ -60,7 +60,12 @@ Release `0.7.6` does not include this.
 - `create(Class, Supplier)` supplies the instance when the class has no usable constructor.
 - A setter may return the class under test (`return this`). A method that returns `Object` is not a setter.
 - JavaBeans spelling is kept when the second letter is already uppercase: `xCoordinate` matches `getxCoordinate`, and `URL` matches `getURL`.
+- A field whose second letter is uppercase also matches the accessor that capitalises the first letter: `tRow` matches `getTRow` and `setTRow`.
 - An enum is not tested for setters. A setter of an enum-typed field on an ordinary class still is.
+- A field typed as raw `java.lang.Enum` is set to `RoundingMode.UP`. The `Enum` constructor is not called.
+- A non-public constructor whose only parameter is the class's own builder type is not called. That is the constructor Lombok `@SuperBuilder` generates. A public constructor on the same class still is.
+- Fields declared on a `java.*` superclass are not read. `Throwable.backtrace` is one of them.
+- A class with more than 12 fields, including a nested one, is checked with the linear strategy instead of every field combination. A warning names the class. Classes with 12 fields or fewer are unchanged.
 - A package scan loads only `*.class` files.
 - `toString` may wrap a `String` or `char` in single quotes. An `Object[]` printed with `Arrays.toString` is accepted.
 - Getters and setters are checked with a distinct value in every field.
