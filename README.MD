@@ -1,5 +1,8 @@
 # pojo-tester
 
+[![Downloads](https://api.scarf.sh/v2/packages/Pojo/7179a6d7-df35-433f-ae8b-5f2260973c50/downloads-badge)](https://scarf.sh)
+[![Commercial users](https://api.scarf.sh/v2/packages/Pojo/7179a6d7-df35-433f-ae8b-5f2260973c50/commercial-users-badge)](https://scarf.sh)
+
 pojo-tester checks the methods a plain Java object is expected to get right: `equals`, `hashCode`, `toString`, getters, setters and constructors. One assertion replaces the hand-written cases that only repeat the fields.
 
 The project stopped in 2020, at release `0.7.6`. Work resumed in November 2026 on the same coordinates and the same license. The bytecode is still Java 8, and that bytecode is tested on Java 8, 11, 17, 21 and 25.
