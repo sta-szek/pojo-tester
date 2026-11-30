@@ -158,3 +158,15 @@ assertPojoMethodsFor(Order.class).using(changers).areWellImplemented();
 ## Logging
 
 The library logs through SLF4J. Set `pl.pojo.tester` to `DEBUG` to see which tester ran, which value replaced which field, and how the instances were built. The binding is the one the test already uses.
+
+## compareTo
+
+Off by default. A class that is not `Comparable` is skipped.
+
+```java
+assertPojoMethodsFor(Version.class)
+        .testing(Method.COMPARE_TO)
+        .areWellImplemented();
+```
+
+`compareTo` must return 0 exactly when `equals` is true, the sign must be symmetric, and `compareTo(null)` must throw.
