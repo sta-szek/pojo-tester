@@ -35,6 +35,7 @@ public abstract class AbstractTester {
     private String fieldPrefix = "";
     private boolean fluentAccessors;
     private boolean allowSameHashCodeForUnequalObjects;
+    private Map<Class<?>, List<Object>> prefabs = new LinkedHashMap<>();
 
     protected AbstractTester() {
         this(DefaultFieldValueChanger.INSTANCE);
@@ -116,13 +117,18 @@ public abstract class AbstractTester {
         return allowSameHashCodeForUnequalObjects;
     }
 
+    public void setPrefabs(final Map<Class<?>, List<Object>> prefabs) {
+        this.prefabs = prefabs == null ? new LinkedHashMap<>() : new LinkedHashMap<>(prefabs);
+        objectGenerator = recreateObjectGenerator();
+    }
+
     public void setPermutator(final Permutator permutator) {
         this.permutator = permutator;
         objectGenerator = recreateObjectGenerator();
     }
 
     private ObjectGenerator recreateObjectGenerator() {
-        return new ObjectGenerator(fieldValuesChanger, constructorParameters, permutator, instantiators, changeFinalFields);
+        return new ObjectGenerator(fieldValuesChanger, constructorParameters, permutator, instantiators, changeFinalFields, prefabs);
     }
 
     Object valueUnlike(final Object seed, final List<Object> blocked) {

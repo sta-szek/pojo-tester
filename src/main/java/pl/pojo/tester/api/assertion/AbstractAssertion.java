@@ -12,9 +12,11 @@ import pl.pojo.tester.internal.utils.ThoroughFieldPermutator;
 import pl.pojo.tester.internal.tester.AbstractTester;
 import pl.pojo.tester.internal.utils.ClassLoader;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
@@ -54,6 +56,7 @@ public abstract class AbstractAssertion {
     private String fieldPrefix = "";
     private boolean fluentAccessors;
     private boolean allowSameHashCodeForUnequalObjects;
+    private final Map<Class<?>, List<Object>> prefabs = new LinkedHashMap<>();
 
     /**
      * Specifies what field values changer will be used for testing.
@@ -144,6 +147,24 @@ public abstract class AbstractAssertion {
     }
 
     /**
+     * Two instances of a type the generator cannot build. Recursive fields and abstract fields use them as the two
+     * states. {@code create} still builds the class under test.
+     *
+     * @param type  the field type
+     * @param first one value
+     * @param second a different value
+     * @return itself
+     */
+    public AbstractAssertion withPrefab(final Class<?> type, final Object first, final Object second) {
+        checkNotNull("type", type);
+        final List<Object> values = new ArrayList<>(2);
+        values.add(first);
+        values.add(second);
+        this.prefabs.put(type, values);
+        return this;
+    }
+
+    /**
      * Specifies what tests will be performed.
      *
      * @param methods methods to test
@@ -193,6 +214,7 @@ public abstract class AbstractAssertion {
         testers.forEach(tester -> tester.setFieldPrefix(fieldPrefix));
         testers.forEach(tester -> tester.setFluentAccessors(fluentAccessors));
         testers.forEach(tester -> tester.setAllowSameHashCodeForUnequalObjects(allowSameHashCodeForUnequalObjects));
+        testers.forEach(tester -> tester.setPrefabs(prefabs));
         testers.forEach(tester -> tester.setUserDefinedInstantiators(instantiators));
 
         runAssertions();

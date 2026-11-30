@@ -9,6 +9,7 @@ All notable changes to `pl.pojo:pojo-tester` are recorded here. The format follo
 ### Added
 
 - The README shows the released version from Maven Central (#373).
+- `withPrefab` gives two instances of a type the generator cannot build. Recursive and abstract fields use them as the two states. `create` still builds the class under test (#355).
 
 ### Added
 
