@@ -13,8 +13,10 @@ import pl.pojo.tester.internal.tester.AbstractTester;
 import pl.pojo.tester.internal.utils.ClassLoader;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
@@ -54,6 +56,7 @@ public abstract class AbstractAssertion {
     private String fieldPrefix = "";
     private boolean fluentAccessors;
     private boolean allowSameHashCodeForUnequalObjects;
+    private final Set<String> secretFields = new LinkedHashSet<>();
 
     /**
      * Specifies what field values changer will be used for testing.
@@ -144,6 +147,19 @@ public abstract class AbstractAssertion {
     }
 
     /**
+     * Names of fields whose value must not appear in {@code toString}. Opt-in.
+     * A value shorter than two characters is not checked, because it would match too widely.
+     *
+     * @param fieldNames field names
+     * @return itself
+     */
+    public AbstractAssertion treatingAsSecret(final String... fieldNames) {
+        checkNotNull("fieldNames", fieldNames);
+        Collections.addAll(this.secretFields, fieldNames);
+        return this;
+    }
+
+    /**
      * Specifies what tests will be performed.
      *
      * @param methods methods to test
@@ -193,6 +209,7 @@ public abstract class AbstractAssertion {
         testers.forEach(tester -> tester.setFieldPrefix(fieldPrefix));
         testers.forEach(tester -> tester.setFluentAccessors(fluentAccessors));
         testers.forEach(tester -> tester.setAllowSameHashCodeForUnequalObjects(allowSameHashCodeForUnequalObjects));
+        testers.forEach(tester -> tester.setSecretFields(secretFields));
         testers.forEach(tester -> tester.setUserDefinedInstantiators(instantiators));
 
         runAssertions();

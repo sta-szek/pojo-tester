@@ -158,3 +158,14 @@ assertPojoMethodsFor(Order.class).using(changers).areWellImplemented();
 ## Logging
 
 The library logs through SLF4J. Set `pl.pojo.tester` to `DEBUG` to see which tester ran, which value replaced which field, and how the instances were built. The binding is the one the test already uses.
+
+## A field that must not be printed
+
+`treatingAsSecret` is opt-in. A named field is not required to appear in `toString`, and its value must not appear anywhere. A value shorter than two characters is not checked.
+
+```java
+assertPojoMethodsFor(User.class)
+        .testing(Method.TO_STRING)
+        .treatingAsSecret("password", "token")
+        .areWellImplemented();
+```

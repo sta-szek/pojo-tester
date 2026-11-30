@@ -31,6 +31,19 @@ public class ToStringAssertions {
         checkResult(!result, new NotContainToStringAssertionError(classUnderTest, fieldName + "=" + getStringOf(value), toString));
     }
 
+    /**
+     * Fails when any rendering of the value appears anywhere in {@code toString}.
+     * Renderings shorter than two characters are ignored.
+     */
+    public void doesNotContainValue(final String fieldName, final Object value) {
+        final String toString = objectUnderAssert.toString();
+        for (final String rendered : renderingsOf(value)) {
+            if (rendered != null && rendered.length() >= 2 && toString.contains(rendered)) {
+                checkResult(false, new NotContainToStringAssertionError(classUnderTest, rendered, toString));
+            }
+        }
+    }
+
     private boolean containsAny(final String toString, final String fieldName, final Object value) {
         for (final String rendered : renderingsOf(value)) {
             if (toString.contains(fieldName + "=" + rendered)) {

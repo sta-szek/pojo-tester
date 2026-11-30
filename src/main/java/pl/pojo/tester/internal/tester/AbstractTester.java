@@ -15,10 +15,13 @@ import pl.pojo.tester.internal.utils.Permutator;
 import pl.pojo.tester.internal.utils.ThoroughFieldPermutator;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
@@ -35,6 +38,7 @@ public abstract class AbstractTester {
     private String fieldPrefix = "";
     private boolean fluentAccessors;
     private boolean allowSameHashCodeForUnequalObjects;
+    private Set<String> secretFields = new LinkedHashSet<>();
 
     protected AbstractTester() {
         this(DefaultFieldValueChanger.INSTANCE);
@@ -114,6 +118,14 @@ public abstract class AbstractTester {
 
     public boolean allowsSameHashCodeForUnequalObjects() {
         return allowSameHashCodeForUnequalObjects;
+    }
+
+    public void setSecretFields(final Set<String> secretFields) {
+        this.secretFields = secretFields == null ? new LinkedHashSet<>() : new LinkedHashSet<>(secretFields);
+    }
+
+    public Set<String> getSecretFields() {
+        return Collections.unmodifiableSet(secretFields);
     }
 
     public void setPermutator(final Permutator permutator) {
