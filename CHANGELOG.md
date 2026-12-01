@@ -9,6 +9,7 @@ All notable changes to `pl.pojo:pojo-tester` are recorded here. The format follo
 ### Added
 
 - The README shows the released version from Maven Central (#373).
+- `testing(Method.COMPARE_TO)` checks that `compareTo` returns 0 exactly when `equals` is true, that the sign is symmetric, and that null throws. Off by default. A class that is not `Comparable` is skipped (#360).
 
 ### Added
 

@@ -2,6 +2,7 @@ package pl.pojo.tester.api.assertion;
 
 
 import pl.pojo.tester.internal.tester.AbstractTester;
+import pl.pojo.tester.internal.tester.CompareToTester;
 import pl.pojo.tester.internal.tester.ConstructorTester;
 import pl.pojo.tester.internal.tester.EqualsTester;
 import pl.pojo.tester.internal.tester.GetterTester;
@@ -25,7 +26,8 @@ public enum Method {
     SETTER(SetterTester.class),
     GETTER(GetterTester.class),
     TO_STRING(ToStringTester.class),
-    CONSTRUCTOR(ConstructorTester.class);
+    CONSTRUCTOR(ConstructorTester.class),
+    COMPARE_TO(CompareToTester.class);
 
     private final Class<? extends AbstractTester> testerClass;
 
